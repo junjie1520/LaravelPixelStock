@@ -1,6 +1,6 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3">Productes</h1>
+        <h1 class="h3">Productes de la plataforma {{$plataforma}}, Quantitat:{{$count}}</h1>
     </div>
 
     <table class="table table-striped bg-white">

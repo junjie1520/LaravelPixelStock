@@ -16,6 +16,7 @@ class ProducteController extends Controller
     public function plataforma(Plataforma $plataforma)
     {
         $productes = Producte::where('plataforma', $plataforma)->get();
-        return view('productes.plataforma',compact('productes'));
+        $count = count($productes);
+        return view('productes.plataforma',compact('productes','count','plataforma'));
     }
 }
