@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Producte;
-use Illuminate\Http\Request;
 
 class ProducteController extends Controller
 {
