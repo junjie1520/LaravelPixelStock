@@ -22,7 +22,7 @@ class ProducteFactory extends Factory
         $plataforma = fake()->randomElement(Plataforma::cases());
         $sku = substr($plataforma->value,0,4).'-'.sprintf('%04d', rand(1, 9999));
         return [
-            'sku' => fake()->unique()->$sku,
+            'sku' => $sku,
             'nom' => fake()->words(2,true),
             'plataforma' => $plataforma,
             'preu_venda' => fake()->randomFloat(0,1000),
