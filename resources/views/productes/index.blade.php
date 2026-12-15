@@ -10,6 +10,7 @@
             <th>Nom</th>
             <th>Plataforma</th>
             <th>Preu venda</th>
+            <th>Categoria</th>
         </tr>
         </thead>
         <tbody>
@@ -19,6 +20,7 @@
                 <td>{{ $producte->nom }}</td>
                 <td>{{ $producte->plataforma->value }}</td>
                 <td>{{ number_format($producte->preu_venda, 2, ',','.')}}€</td>
+                <td>{{ $producte->categoria->nom }}</td>
             </tr>
         @empty
             <tr>
