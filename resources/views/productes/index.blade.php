@@ -2,7 +2,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3">Productes</h1>
     </div>
-
+    <a href="{{ route('productes.create') }}" class="btn btn-success">Nou producte</a>
     <table class="table table-striped bg-white">
         <thead>
         <tr>
