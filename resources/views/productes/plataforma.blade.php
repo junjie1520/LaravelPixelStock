@@ -19,7 +19,7 @@
                 <td>{{ $producte->nom }}</td>
                 <td>{{ $producte->plataforma->value }}</td>
                 <td>{{ number_format($producte->preu_venda, 2, ',','.')}}€</td>
-                <td>{{ $producte->categoria->nom }}</td>
+                <td>{{ $producte->categoria?->nom ?? 'Sense categoria' }}</td>
             </tr>
         @empty
             <tr>
