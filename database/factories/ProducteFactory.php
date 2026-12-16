@@ -25,7 +25,7 @@ class ProducteFactory extends Factory
             'sku' => $sku,
             'nom' => fake()->words(2,true),
             'plataforma' => $plataforma,
-            'preu_venda' => fake()->randomFloat(0,1000),
+            'preu_venda' => fake()->randomFloat(2,1,1000),
             'categoria_id' => Categoria::inRandomOrder()->first()->id,
         ];
     }
