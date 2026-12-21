@@ -30,8 +30,20 @@ Route::get('/categories',[CategoriaController::class, 'index'])
 Route::get('/productes/create',[ProducteController::class, 'create'])
     ->name('productes.create');
 
-Route::get('/productes/{producte}', fn (Producte $producte)=>$producte)
+Route::get('/productes/{producte}', [ProducteController::class, 'show'])
     ->name('productes.show');
 
 Route::post('/productes',[ProducteController::class,'store'])
     ->name('productes.store');
+
+Route::get('/productes/{producte}/edit', [ProducteController::class, 'edit'])
+    ->name('productes.edit');
+
+Route::put('/productes/{producte}',[ProducteController::class, 'update'])
+    ->name('productes.update');
+
+Route::get('/productes/{producte}/desactivar',[ProducteController::class, 'deactivate'])
+    ->name('productes.deactivate');
+
+Route::get('/productes/inactius',[ProducteController::class, 'inactius'])
+    ->name('productes.inactius');

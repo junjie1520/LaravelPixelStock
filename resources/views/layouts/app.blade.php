@@ -28,6 +28,9 @@
                 @if (Route::has('categories.index'))
                     <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">Categories</a></li>
                 @endif
+                @if (Route::has('productes.inactius'))
+                    <li class="nav-item"><a class="nav-link" href="{{ route('productes.inactius') }}">Inactius</a></li>
+                @endif
             </ul>
 
             {{-- LOGIN / USUARI (igual que el layout de laravel/ui) --}}

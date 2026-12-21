@@ -21,6 +21,9 @@
                 <td>{{ $producte->plataforma->value }}</td>
                 <td>{{ number_format($producte->preu_venda, 2, ',','.')}}€</td>
                 <td>{{ $producte->categoria?->nom ?? 'Sense categoria' }}</td>
+                <td class="text-end">
+                    <a href="{{ route('productes.show', $producte) }}" class="btn btn-sm btn-outline-primary">Veure</a>
+                </td>
             </tr>
         @empty
             <tr>
