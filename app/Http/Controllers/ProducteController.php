@@ -31,15 +31,20 @@ class ProducteController extends Controller
     }
 
     public function store(Request $request){
+        // conversions prèvies
+        $request->merge(['sku'=>strtoupper($request->input('sku',''))]);
+        $prefix = substr($request->input('plataforma',''),0,3);
+
         $validated = $request->validate([
-            'sku'=>'required|max:12|unique:productes,sku|regex:/^[A-Z]+-[0-9]{4}$/',
-            'nom'=>'required|max:100',
-            'plataforma'=> ['required', Rule::enum(Plataforma::class)],
-            'preu_venda'=> 'required|numeric|min:0|max:999999',
-            'categoria_id'=>'exists:categories,id'
+            // Seria vàlid fer simplement 'regex:/^[A-Z0-9]{2,7}-\d{4,8}$/'
+            'sku'=>['required','unique:productes,sku','max:12',
+                'regex:/^'.preg_quote($prefix,'/').'-\d{4,8}$/'],
+            'nom'=> 'required|max:100',
+            'plataforma'=>['required',Rule::enum(Plataforma::class)],
+            'preu_venda' => 'required|numeric|min:0.01',
+            'categoria_id'=>'required|exists:categories,id',
         ]);
         Producte::create($validated);
-        return redirect()->route('productes.index')
-            ->with('success', 'Producte creat');
+        return redirect()->route('productes.index')->with('success','Producte creat');
     }
 }

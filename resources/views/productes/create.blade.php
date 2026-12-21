@@ -12,7 +12,7 @@
         {{-- Camp de text --}}
         <div class="mb-3">
             <label class="form-label">SKU</label>
-            <input type="text" name="sku" class="form-control" maxlength="12" value="{{ old('sku') }}">
+            <input type="text" name="sku" class="form-control" value="{{ old('sku') }}" placeholder="NES-0001">
         </div>
         <div class="mb-3">
             <label class="form-label">Nom</label>
